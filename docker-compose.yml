@@ -1,0 +1,22 @@
+services:
+  wechat-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wechat-bridge:latest
+    container_name: wechat-bridge
+    restart: unless-stopped
+    ports:
+      - "${WECHAT_BRIDGE_PORT:-8765}:8765"
+    volumes:
+      - ./data:/data
+    environment:
+      WECHAT_BRIDGE_HOST: "0.0.0.0"
+      WECHAT_BRIDGE_PORT: "8765"
+      WECHAT_BRIDGE_PUBLIC_BASE_URL: "${WECHAT_BRIDGE_PUBLIC_BASE_URL:-http://127.0.0.1:8765}"
+      WECHAT_BRIDGE_API_KEY: "${WECHAT_BRIDGE_API_KEY:-}"
+      WECHAT_BRIDGE_TIMEZONE: "${WECHAT_BRIDGE_TIMEZONE:-Asia/Shanghai}"
+      WECHAT_BRIDGE_AUTO_TYPING: "${WECHAT_BRIDGE_AUTO_TYPING:-true}"
+      WECHAT_BRIDGE_ALLOW_UNBOUND_SENDERS: "${WECHAT_BRIDGE_ALLOW_UNBOUND_SENDERS:-false}"
+      WECHAT_BRIDGE_WEBHOOK_URL: "${WECHAT_BRIDGE_WEBHOOK_URL:-}"
+      WECHAT_BRIDGE_WEBHOOK_SECRET: "${WECHAT_BRIDGE_WEBHOOK_SECRET:-}"
